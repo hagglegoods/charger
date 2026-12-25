@@ -609,19 +609,7 @@
       box-shadow: 0 0 0 2px rgba(30, 136, 229, 0.18);
     }
 
-    /* Delivery Toggle */
-    .delivery-options {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 10px;
-    }
-
-    @media (min-width: 440px) {
-      .delivery-options {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
+    /* Shipping-only delivery card */
     .delivery-card {
       text-align: left;
       background: var(--white);
@@ -669,11 +657,6 @@
       background: rgba(30, 136, 229, 0.14);
     }
 
-    .delivery-tag.pickup {
-      color: var(--success-text);
-      background: var(--success-soft);
-      border: 1px solid var(--success-border);
-    }
 
     .delivery-desc {
       font-size: 0.76rem;
@@ -681,28 +664,6 @@
       line-height: 1.38;
     }
 
-    .pickup-callout {
-      margin-top: 10px;
-      padding: 11px 13px;
-      border-radius: var(--radius-sm);
-      background: var(--success-soft);
-      border: 1px solid var(--success-border);
-      font-size: 0.8rem;
-      color: var(--success-text);
-      display: none;
-      gap: 8px;
-      align-items: flex-start;
-    }
-
-    .pickup-callout.is-visible {
-      display: flex;
-    }
-
-    .pickup-callout svg {
-      color: var(--success);
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
 
     /* Order Summary */
     .summary-box {
@@ -1599,101 +1560,32 @@
           <div class="price-block">
             <span class="price-main" id="unit-price-display">$11.99</span>
             <span class="price-unit">per kit</span>
-            <span class="price-subtotal-chip" id="subtotal-chip" style="display: none;">$23.98 total</span>
           </div>
-
-          <!-- Quantity Selector (Strictly 1 or 2) -->
           <div class="control-group">
             <div class="control-label-row">
               <span class="control-label">Quantity</span>
               <span class="control-hint">Only 2 available</span>
             </div>
-            <div class="qty-row">
-              <div class="qty-stepper" aria-label="Quantity stepper">
-                <button type="button" class="qty-btn" id="qty-minus" aria-label="Decrease quantity" disabled>−</button>
-                <span class="qty-value" id="qty-display" aria-live="polite">1</span>
-                <button type="button" class="qty-btn" id="qty-plus" aria-label="Increase quantity">+</button>
-              </div>
-              <div class="qty-pills" role="group" aria-label="Quick quantity select">
-                <button type="button" class="qty-pill is-active" data-qty="1">Qty 1</button>
-                <button type="button" class="qty-pill" data-qty="2">Qty 2 (All)</button>
-              </div>
-            </div>
+            <p class="summary-note">Select 1 or 2 kits directly in PayPal checkout.</p>
           </div>
-
-          <!-- Delivery Method Toggle -->
           <div class="control-group">
-            <div class="control-label-row">
-              <span class="control-label">Delivery Method</span>
-            </div>
-            <div class="delivery-options" role="radiogroup" aria-label="Delivery method">
-              <button type="button" class="delivery-card is-active" id="opt-shipping" role="radio" aria-checked="true" data-delivery="shipping">
-                <span class="delivery-card-top">
-                  <span>USPS Shipping</span>
-                  <span class="delivery-tag ship">Calculated</span>
-                </span>
-                <span class="delivery-desc">Weight-based Ground shipping calculated at PayPal (4 oz / <span id="ship-weight-preview">0.25</span> lbs per kit).</span>
-              </button>
-              <button type="button" class="delivery-card" id="opt-pickup" role="radio" aria-checked="false" data-delivery="pickup">
-                <span class="delivery-card-top">
-                  <span>Local Pickup</span>
-                  <span class="delivery-tag pickup">Free</span>
-                </span>
-                <span class="delivery-desc">Sugar Land, TX 77478. Ready in 2–3 business days.</span>
-              </button>
-            </div>
-            <div class="pickup-callout" id="pickup-callout">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                <circle cx="12" cy="10" r="3"></circle>
-              </svg>
-              <span><strong>Pickup Location:</strong> 12808 West Airport, Sugar Land, TX 77478. Orders are ready in 2–3 business days; shipping fees are skipped in PayPal.</span>
+            <div class="control-label-row"><span class="control-label">Delivery Method</span></div>
+            <div class="delivery-card is-active">
+              <span class="delivery-card-top"><span>USPS Ground Shipping</span><span class="delivery-tag ship">$5.49</span></span>
+              <span class="delivery-desc">2–5 business days. 4 oz (0.25 lb) per kit. Ships from Texas.</span>
             </div>
           </div>
-
-          <!-- Live Order Summary -->
-          <div class="summary-box" aria-live="polite">
-            <div class="summary-row">
-              <span id="summary-item-label">Kit × 1</span>
-              <strong id="summary-subtotal">$11.99</strong>
-            </div>
-            <div class="summary-row">
-              <span id="summary-delivery-label">USPS Shipping (4 oz / 0.25 lbs)</span>
-              <strong id="summary-delivery-val">At PayPal</strong>
-            </div>
-            <div class="summary-row total">
-              <span>Order Subtotal</span>
-              <strong id="summary-total">$11.99</strong>
-            </div>
-            <p class="summary-note" id="summary-note">Final shipping &amp; applicable tax are calculated inside PayPal before you confirm payment.</p>
+          <div class="summary-box">
+            <div class="summary-row"><span>1 kit</span><strong>$11.99</strong></div>
+            <div class="summary-row"><span>2 kits</span><strong>$23.98</strong></div>
+            <div class="summary-row"><span>Ground shipping (1 or 2 kits)</span><strong>$5.49</strong></div>
+            <p class="summary-note">Final quantity, shipping and any applicable taxes are shown in PayPal before payment.</p>
           </div>
-
-          <!-- Real PayPal Standard Checkout POST Form -->
-          <form
-            id="paypal-form"
-            action="https://www.paypal.com/cgi-bin/webscr"
-            method="post"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="checkout-actions"
-          >
-            <input type="hidden" name="cmd" value="_xclick">
-            <input type="hidden" name="business" id="pp-business" value="info@hagglegoods.store">
-            <input type="hidden" name="item_name" id="pp-item-name" value="Insignia 20W Car Charger Kit w/ 4ft Coiled Lightning Cable (NS-CAR20WKITLC)">
-            <input type="hidden" name="currency_code" value="USD">
-            <input type="hidden" name="amount" id="pp-amount" value="11.99">
-            <input type="hidden" name="quantity" id="pp-quantity" value="1">
-            <input type="hidden" name="no_shipping" id="pp-no-shipping" value="0">
-            <input type="hidden" name="weight_unit" id="pp-weight-unit" value="lbs">
-            <input type="hidden" name="weight" id="pp-weight" value="0.25">
-            <input type="hidden" name="return" value="https://www.hagglegoods.store">
-
-            <button type="submit" class="btn-paypal" id="paypal-submit-btn">
-              <span>Buy Now with</span>
-              <span class="paypal-word">PayPal</span>
-              <span id="btn-price-text">— $11.99</span>
-            </button>
-          </form>
+          <div class="checkout-actions">
+            <a class="btn-paypal" id="paypal-submit-btn" href="https://www.paypal.com/ncp/payment/78Q9SB6VBVDSC" target="_blank" rel="noopener noreferrer">
+              <span>Buy Now with</span><span class="paypal-word">PayPal</span>
+            </a>
+          </div>
 
           <div class="trust-strip">
             <div class="trust-item">
@@ -1820,7 +1712,7 @@
         </div>
 
         <div class="panel-card">
-          <h2>Shipping, Pickup &amp; Returns</h2>
+          <h2>Shipping &amp; Returns</h2>
           <div class="policy-list">
             <div class="policy-item">
               <div class="policy-icon">
@@ -1833,20 +1725,7 @@
               </div>
               <div>
                 <h3>USPS Ground Shipping</h3>
-                <p>Weight-based calculation runs automatically in PayPal (4 oz / 0.25 lbs per kit; package size 4 × 4 × 2 in) when USPS Shipping is selected.</p>
-              </div>
-            </div>
-
-            <div class="policy-item">
-              <div class="policy-icon">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                  <circle cx="12" cy="10" r="3"></circle>
-                </svg>
-              </div>
-              <div>
-                <h3>Free Local Pickup</h3>
-                <p>12808 West Airport, Sugar Land, TX 77478. Typically ready in 2–3 business days after payment clears.</p>
+                <p>USPS Ground shipping is $5.49 for one or two kits, based on the existing PayPal weight-based shipping profile. Delivery estimate: 2–5 business days. Package size: 4 × 4 × 2 in per kit.</p>
               </div>
             </div>
 
@@ -1859,7 +1738,7 @@
               </div>
               <div>
                 <h3>14-Day Return Window</h3>
-                <p>Returns are accepted within 14 days of delivery or pickup through Haggle Goods.</p>
+                <p>Returns are accepted within 14 days of delivery through Haggle Goods.</p>
               </div>
             </div>
 
@@ -1919,12 +1798,12 @@
   <!-- Sticky Mobile Buy Bar -->
   <div class="mobile-buy-bar" aria-label="Quick checkout bar">
     <div class="mobile-bar-price">
-      <span class="mobile-bar-amount" id="mobile-bar-total">$11.99</span>
-      <span class="mobile-bar-meta" id="mobile-bar-meta">Qty 1 • USPS Shipping</span>
+      <span class="mobile-bar-amount" id="mobile-bar-total">$11.99 / kit</span>
+      <span class="mobile-bar-meta" id="mobile-bar-meta">USPS Ground • Qty 1–2</span>
     </div>
-    <button type="button" class="mobile-bar-btn" id="mobile-buy-trigger">
+    <a class="mobile-bar-btn" id="mobile-buy-trigger" href="https://www.paypal.com/ncp/payment/78Q9SB6VBVDSC" target="_blank" rel="noopener noreferrer">
       Buy with <span class="paypal-word">PayPal</span>
-    </button>
+    </a>
   </div>
 
   <!-- Lightbox Modal -->
@@ -1964,15 +1843,7 @@
   </div>
 
   <script>
-    // =========================================================================
-    // EASY-TO-EDIT STORE CONFIGURATION
-    // Update UNIT_PRICE or UNIT_WEIGHT_LBS below to change pricing everywhere.
-    // =========================================================================
-    const UNIT_PRICE = 11.99;        // Price per kit in USD
-    const UNIT_WEIGHT_LBS = 0.25;    // Shipping weight per kit: 4 oz (0.25 lbs) for USPS
-    const MAX_QTY = 2;               // Strict remaining inventory cap
-    const PAYPAL_BUSINESS = "info@hagglegoods.store";
-    const PAYPAL_ITEM_NAME = "Insignia 20W Car Charger Kit w/ 4ft Coiled Lightning Cable (NS-CAR20WKITLC)";
+    // Quantity and shipping are managed by the hosted PayPal checkout.
 
     // Gallery assets
     const GALLERY_ITEMS = [
@@ -2000,8 +1871,6 @@
 
     // App state
     const state = {
-      qty: 1,
-      delivery: "shipping", // "shipping" | "pickup"
       imageIndex: 0
     };
 
@@ -2012,38 +1881,6 @@
     const prevBtn = document.getElementById("gallery-prev");
     const nextBtn = document.getElementById("gallery-next");
 
-    const unitPriceDisplay = document.getElementById("unit-price-display");
-    const subtotalChip = document.getElementById("subtotal-chip");
-    const qtyMinus = document.getElementById("qty-minus");
-    const qtyPlus = document.getElementById("qty-plus");
-    const qtyDisplay = document.getElementById("qty-display");
-    const qtyPills = Array.from(document.querySelectorAll(".qty-pill"));
-
-    const optShipping = document.getElementById("opt-shipping");
-    const optPickup = document.getElementById("opt-pickup");
-    const pickupCallout = document.getElementById("pickup-callout");
-    const shipWeightPreview = document.getElementById("ship-weight-preview");
-
-    const summaryItemLabel = document.getElementById("summary-item-label");
-    const summarySubtotal = document.getElementById("summary-subtotal");
-    const summaryDeliveryLabel = document.getElementById("summary-delivery-label");
-    const summaryDeliveryVal = document.getElementById("summary-delivery-val");
-    const summaryTotal = document.getElementById("summary-total");
-    const summaryNote = document.getElementById("summary-note");
-
-    const paypalForm = document.getElementById("paypal-form");
-    const ppBusiness = document.getElementById("pp-business");
-    const ppItemName = document.getElementById("pp-item-name");
-    const ppAmount = document.getElementById("pp-amount");
-    const ppQuantity = document.getElementById("pp-quantity");
-    const ppNoShipping = document.getElementById("pp-no-shipping");
-    const ppWeightUnit = document.getElementById("pp-weight-unit");
-    const ppWeight = document.getElementById("pp-weight");
-    const btnPriceText = document.getElementById("btn-price-text");
-
-    const mobileBarTotal = document.getElementById("mobile-bar-total");
-    const mobileBarMeta = document.getElementById("mobile-bar-meta");
-    const mobileBuyTrigger = document.getElementById("mobile-buy-trigger");
 
     const lightbox = document.getElementById("lightbox");
     const lightboxImg = document.getElementById("lightbox-img");
@@ -2051,81 +1888,6 @@
     const openLightboxBtn = document.getElementById("open-lightbox");
     const closeLightboxBtn = document.getElementById("close-lightbox");
 
-    function formatUSD(amount) {
-      return "$" + amount.toFixed(2);
-    }
-
-    function renderCheckout() {
-      const subtotal = UNIT_PRICE * state.qty;
-      const totalWeight = (UNIT_WEIGHT_LBS * state.qty).toFixed(2);
-      const isShipping = state.delivery === "shipping";
-
-      // Prices
-      unitPriceDisplay.textContent = formatUSD(UNIT_PRICE);
-      shipWeightPreview.textContent = UNIT_WEIGHT_LBS.toFixed(2);
-      if (state.qty > 1) {
-        subtotalChip.style.display = "inline-flex";
-        subtotalChip.textContent = formatUSD(subtotal) + " total";
-      } else {
-        subtotalChip.style.display = "none";
-      }
-
-      // Qty controls
-      qtyDisplay.textContent = String(state.qty);
-      qtyMinus.disabled = state.qty <= 1;
-      qtyPlus.disabled = state.qty >= MAX_QTY;
-      qtyPills.forEach(function (pill) {
-        const active = Number(pill.dataset.qty) === state.qty;
-        pill.classList.toggle("is-active", active);
-        pill.setAttribute("aria-pressed", String(active));
-      });
-
-      // Delivery toggle
-      optShipping.classList.toggle("is-active", isShipping);
-      optShipping.setAttribute("aria-checked", String(isShipping));
-      optPickup.classList.toggle("is-active", !isShipping);
-      optPickup.setAttribute("aria-checked", String(!isShipping));
-      pickupCallout.classList.toggle("is-visible", !isShipping);
-
-      // Summary
-      summaryItemLabel.textContent = "Car Charger Kit × " + state.qty;
-      summarySubtotal.textContent = formatUSD(subtotal);
-      if (isShipping) {
-        summaryDeliveryLabel.textContent = "USPS Shipping (" + (4 * state.qty) + " oz / " + totalWeight + " lbs)";
-        summaryDeliveryVal.textContent = "At PayPal";
-        summaryNote.textContent = "Package size: 4 × 4 × 2 in per kit. Final USPS Ground shipping & applicable tax are calculated inside PayPal before payment.";
-      } else {
-        summaryDeliveryLabel.textContent = "Local Pickup (Sugar Land, TX)";
-        summaryDeliveryVal.textContent = "Free";
-        summaryNote.textContent = "Ready in 2–3 business days at 12808 West Airport, Sugar Land, TX 77478. No shipping fee charged.";
-      }
-      summaryTotal.textContent = formatUSD(subtotal);
-
-      // PayPal POST form fields
-      ppBusiness.value = PAYPAL_BUSINESS;
-      ppItemName.value = PAYPAL_ITEM_NAME;
-      ppAmount.value = UNIT_PRICE.toFixed(2);
-      ppQuantity.value = String(state.qty);
-
-      if (isShipping) {
-        ppNoShipping.value = "0";
-        ppWeightUnit.disabled = false;
-        ppWeightUnit.value = "lbs";
-        ppWeight.disabled = false;
-        ppWeight.value = UNIT_WEIGHT_LBS.toFixed(2);
-      } else {
-        ppNoShipping.value = "1";
-        ppWeightUnit.disabled = true;
-        ppWeight.disabled = true;
-      }
-
-      // Buttons & direct PayPal URL
-      btnPriceText.textContent = "— " + formatUSD(subtotal);
-
-      // Sticky mobile bar
-      mobileBarTotal.textContent = formatUSD(subtotal);
-      mobileBarMeta.textContent = "Qty " + state.qty + " • " + (isShipping ? "USPS Shipping" : "Free Pickup");
-    }
 
     function selectImage(index) {
       const safeIndex = (index + GALLERY_ITEMS.length) % GALLERY_ITEMS.length;
@@ -2189,44 +1951,6 @@
       }
     });
 
-    qtyMinus.addEventListener("click", function () {
-      if (state.qty > 1) {
-        state.qty -= 1;
-        renderCheckout();
-      }
-    });
-
-    qtyPlus.addEventListener("click", function () {
-      if (state.qty < MAX_QTY) {
-        state.qty += 1;
-        renderCheckout();
-      }
-    });
-
-    qtyPills.forEach(function (pill) {
-      pill.addEventListener("click", function () {
-        state.qty = Math.min(MAX_QTY, Math.max(1, Number(pill.dataset.qty)));
-        renderCheckout();
-      });
-    });
-
-    optShipping.addEventListener("click", function () {
-      state.delivery = "shipping";
-      renderCheckout();
-    });
-
-    optPickup.addEventListener("click", function () {
-      state.delivery = "pickup";
-      renderCheckout();
-    });
-
-    mobileBuyTrigger.addEventListener("click", function () {
-      if (typeof paypalForm.requestSubmit === "function") {
-        paypalForm.requestSubmit();
-      } else {
-        paypalForm.submit();
-      }
-    });
 
     const shopMenu = document.getElementById('shop-menu');
     if (shopMenu) {
@@ -2244,8 +1968,6 @@
       });
     }
 
-    // Initialize
-    renderCheckout();
 
     // =========================================================================
     // PWA SERVICE WORKER & NATIVE INSTALL APP UX
