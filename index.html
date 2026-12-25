@@ -1144,6 +1144,12 @@
       }
     }
 
+    /* Keep the entire footer scrollable above the fixed mobile checkout bar. */
+    @media (max-width: 899px) {
+      .site-footer { padding-bottom: calc(120px + env(safe-area-inset-bottom, 0px)); }
+      .mobile-buy-bar { padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+    }
+
     .mobile-bar-price {
       display: flex;
       flex-direction: column;
@@ -1666,16 +1672,6 @@
               <span class="paypal-word">PayPal</span>
               <span id="btn-price-text">— $11.99</span>
             </button>
-
-            <a
-              id="paypal-direct-link"
-              class="btn-direct-link"
-              href="https://www.paypal.com/cgi-bin/webscr"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Open Direct PayPal Checkout Link →
-            </a>
           </form>
 
           <div class="trust-strip">
@@ -1855,9 +1851,9 @@
               <div>
                 <h3>Questions &amp; Support</h3>
                 <p>Send a question about your order or product straight to Haggle Goods.</p>
-                <a href="https://formelle.appyss.store/?form=7dbc9775-7ade-4d13-9f1e-6f53e2d4915e" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:10px;padding:10px 18px;border-radius:999px;background:#1565C0;color:#FFFFFF;font-size:0.86rem;font-weight:700;text-decoration:none;">Open contact form</a>
               </div>
             </div>
+            <a href="https://formelle.appyss.store/?form=7dbc9775-7ade-4d13-9f1e-6f53e2d4915e" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-self:center;align-items:center;justify-content:center;min-height:44px;margin-top:0;padding:10px 18px;border-radius:999px;background:#1565C0;color:#FFFFFF;font-size:0.86rem;font-weight:700;text-decoration:none;">Open contact form</a>
           </div>
         </div>
       </div>
@@ -1956,8 +1952,6 @@
     const MAX_QTY = 2;               // Strict remaining inventory cap
     const PAYPAL_BUSINESS = "info@hagglegoods.store";
     const PAYPAL_ITEM_NAME = "Insignia 20W Car Charger Kit w/ 4ft Coiled Lightning Cable (NS-CAR20WKITLC)";
-    const PAYPAL_ENDPOINT = "https://www.paypal.com/cgi-bin/webscr";
-    const RETURN_URL = "https://www.hagglegoods.store";
 
     // Gallery assets
     const GALLERY_ITEMS = [
@@ -2025,7 +2019,6 @@
     const ppWeightUnit = document.getElementById("pp-weight-unit");
     const ppWeight = document.getElementById("pp-weight");
     const btnPriceText = document.getElementById("btn-price-text");
-    const paypalDirectLink = document.getElementById("paypal-direct-link");
 
     const mobileBarTotal = document.getElementById("mobile-bar-total");
     const mobileBarMeta = document.getElementById("mobile-bar-meta");
@@ -2039,27 +2032,6 @@
 
     function formatUSD(amount) {
       return "$" + amount.toFixed(2);
-    }
-
-    function buildPayPalDirectUrl() {
-      const params = new URLSearchParams();
-      params.set("cmd", "_xclick");
-      params.set("business", PAYPAL_BUSINESS);
-      params.set("item_name", PAYPAL_ITEM_NAME);
-      params.set("currency_code", "USD");
-      params.set("amount", UNIT_PRICE.toFixed(2));
-      params.set("quantity", String(state.qty));
-      params.set("return", RETURN_URL);
-
-      if (state.delivery === "shipping") {
-        params.set("no_shipping", "0");
-        params.set("weight_unit", "lbs");
-        params.set("weight", UNIT_WEIGHT_LBS.toFixed(2));
-      } else {
-        params.set("no_shipping", "1");
-      }
-
-      return PAYPAL_ENDPOINT + "?" + params.toString();
     }
 
     function renderCheckout() {
@@ -2128,10 +2100,6 @@
 
       // Buttons & direct PayPal URL
       btnPriceText.textContent = "— " + formatUSD(subtotal);
-      paypalDirectLink.href = buildPayPalDirectUrl();
-      paypalDirectLink.textContent = isShipping
-        ? "Direct PayPal Link (Qty " + state.qty + " • USPS Shipping) →"
-        : "Direct PayPal Link (Qty " + state.qty + " • Free Pickup) →";
 
       // Sticky mobile bar
       mobileBarTotal.textContent = formatUSD(subtotal);
