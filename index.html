@@ -1462,6 +1462,19 @@
       font-size: 0.88rem;
       font-weight: 700;
     }
+
+    /* Compact top-right shop navigation; the footer links remain available. */
+    .shop-menu { position: relative; flex-shrink: 0; }
+    .shop-menu summary { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--border-strong); border-radius: 50%; background: var(--white); color: var(--text); cursor: pointer; list-style: none; }
+    .shop-menu summary::-webkit-details-marker { display: none; }
+    .shop-menu summary:focus-visible, .shop-menu nav a:focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 3px; }
+    .shop-menu nav { position: absolute; top: calc(100% + 8px); right: 0; width: min(240px, calc(100vw - 32px)); padding: 8px; border: 1px solid var(--border); border-radius: 20px; background: var(--white); box-shadow: 0 12px 32px rgba(17,24,39,.14); }
+    .shop-menu nav a { display: flex; min-height: 44px; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 12px; font-size: .86rem; font-weight: 650; text-decoration: none; }
+    .shop-menu nav a:hover { background: var(--bg-subtle); color: var(--accent-dark); }
+    .shop-menu nav svg { flex-shrink: 0; }
+    #buy-box { scroll-margin-top: 80px; }
+    @media (max-width: 640px) { .header-right { gap: 7px; } .stock-pill { display: none; } }
+    @media (max-width: 360px) { .header-inner { gap: 6px; } .brand { font-size: .8rem; gap: 5px; } .brand-logo-img { width: 27px; height: 27px; } .install-btn { padding-inline: 7px; } }
   </style>
 </head>
 <body>
@@ -1487,6 +1500,14 @@
           </svg>
           <span>Install App</span>
         </button>
+        <details class="shop-menu" id="shop-menu">
+          <summary aria-label="Shop menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></summary>
+          <nav aria-label="Shop navigation">
+            <a href="https://www.youtube.com/@hagglegoods" target="_blank" rel="noopener noreferrer"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><circle cx="14" cy="14" r="14" fill="#FF0000"/><path d="M11 8.5 L20 14 L11 19.5 Z" fill="#FFFFFF"/></svg>YouTube Channel</a>
+            <a href="https://formelle.appyss.store/?form=7dbc9775-7ade-4d13-9f1e-6f53e2d4915e" target="_blank" rel="noopener noreferrer">Contact Form</a>
+            <a href="#buy-box">Back to Checkout</a>
+          </nav>
+        </details>
       </div>
     </div>
   </header>
@@ -2206,6 +2227,22 @@
         paypalForm.submit();
       }
     });
+
+    const shopMenu = document.getElementById('shop-menu');
+    if (shopMenu) {
+      shopMenu.addEventListener('click', function (event) {
+        if (event.target.closest('a')) shopMenu.open = false;
+      });
+      document.addEventListener('click', function (event) {
+        if (!shopMenu.contains(event.target)) shopMenu.open = false;
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && shopMenu.open) {
+          shopMenu.open = false;
+          shopMenu.querySelector('summary').focus();
+        }
+      });
+    }
 
     // Initialize
     renderCheckout();
